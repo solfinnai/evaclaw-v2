@@ -8,7 +8,7 @@
 
 Make sure the following are true:
 
-- OpenClaw is installed and your API key is set (see `INSTALL-GUIDE.md` if not)
+- OpenClaw is installed and your AI provider is authenticated (see `INSTALL-GUIDE.md` if not)
 - Your Eva-01 files are in your workspace
 - Your `openclaw.json` is in the workspace root (not `openclaw.json.example`)
 - Your `USER.md` has your personalized information from the questionnaire

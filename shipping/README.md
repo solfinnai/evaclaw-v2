@@ -2,13 +2,13 @@
 
 This folder is Eva-01's brain. Every file shapes who she is, what she knows, and how she works.
 
-**Compatible with:** OpenClaw v2026.3.24+ (see `shipping/COMPATIBILITY.md` for tested range)
+**Compatible with:** OpenClaw v2026.3.24+
 **Reference config:** `openclaw.json`
 
 ## Quick Start
 
 **New to Eva-01?** -> Read `INSTALL-GUIDE.md`
-**Upgrading from v4.1?** -> Read `HOW-TO-UPGRADE.md`
+**Already have an OpenClaw agent?** -> Read `HOW-TO-UPGRADE.md`
 
 ## What's Inside
 
@@ -43,14 +43,13 @@ This folder is Eva-01's brain. Every file shapes who she is, what she knows, and
 | **memory/security-log.md** | Security event audit trail (injection attempts, directive conflicts) |
 | **memory/research/** | Research outputs when you ask her to look things up |
 
-### Shipping & Docs (for humans, not the agent)
+### Guides (for humans, not the agent)
 | File | What It Does |
 |------|-------------|
-| **shipping/COMPATIBILITY.md** | OpenClaw version tracking + breaking change matrix |
 | **shipping/INSTALL-GUIDE.md** | Getting started from scratch |
-| **shipping/HOW-TO-UPGRADE.md** | Upgrading from a previous version |
+| **shipping/HOW-TO-UPGRADE.md** | Installing Eva-01 on an existing OpenClaw agent |
 | **shipping/FIRST-PROMPTS.md** | Guided first-session walkthrough |
-| **shipping/CHANGELOG.md** | Version history |
+| **shipping/README.md** | This file |
 
 ## How It Works
 

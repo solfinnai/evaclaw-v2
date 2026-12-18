@@ -1,67 +1,54 @@
 #!/bin/bash
-# Push updated v4.3 files to GitHub
 set -e
 
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$REPO_DIR"
+echo "=== Eva-01 v4.3 — Final Public Release Push ==="
+echo ""
 
-echo "=== Pushing updated v4.3 to GitHub ==="
+REPO_URL="https://github.com/solfinnai/evaclaw-v2.git"
+BRANCH="master"
+WORK_DIR=$(mktemp -d)
+SOURCE_DIR="$HOME/Desktop/v4.3"
 
-# Clean up any existing .git directory
-if [ -d ".git" ]; then
-    rm -rf .git
-fi
+echo "1. Cloning repo..."
+git clone "$REPO_URL" "$WORK_DIR/repo"
+cd "$WORK_DIR/repo"
+git checkout "$BRANCH"
 
-# Save local files to temp before git overwrites them
-echo "Saving local files..."
-TMPDIR=$(mktemp -d)
-cp -r . "$TMPDIR/"
+echo "2. Copying all updated files..."
+rsync -av --exclude='.git' --exclude='push-to-github.sh' --exclude='.DS_Store' --exclude='__pycache__' --exclude='*.pyc' --exclude='*.db' --exclude='*.db-journal' "$SOURCE_DIR/" "$WORK_DIR/repo/"
 
-# Initialize fresh git repo
-git init
-git branch -m main
+echo "3. Setting git identity..."
 git config user.email "henryfinnai@gmail.com"
 git config user.name "solfinnai"
 
-# Add remote and fetch
-git remote add origin https://github.com/solfinnai/evaclaw-v2.git
-echo "Fetching existing repo..."
-git fetch origin master
+echo "4. Staging changes..."
+git add index.html eva.html \
+  shipping/INSTALL-GUIDE.md \
+  shipping/HOW-TO-UPGRADE.md \
+  shipping/FIRST-PROMPTS.md \
+  shipping/README.md \
+  EVA-01-MASTER-AUDIT.md \
+  INSTALL-EVA-PROMPT.md
 
-# Checkout existing repo (overwrites local files)
-git checkout -f -b main origin/master
-
-# Restore ALL local files back on top
-echo "Restoring local files..."
-rsync -a --exclude='.git' --exclude='push-to-github.sh' --exclude='evaclaw-v4.3.bundle' --exclude='.DS_Store' --exclude='__pycache__' --exclude='*.db' --exclude='*.db-journal' "$TMPDIR/" ./
-
-# Clean up temp
-rm -rf "$TMPDIR"
-
-# Stage everything
-git add -A
+git status
 
 echo ""
-echo "Files staged:"
-git status --short
-echo ""
+echo "5. Committing..."
+git commit -m "Final v4.3 public release package
 
-# Commit
-git commit -m "Update download package to v4.3 with OAuth auth flow
+- INSTALL-GUIDE: dual-provider auth (API key + OAuth) with Claude ToS warning
+- HOW-TO-UPGRADE: rewritten for existing OpenClaw users adopting Eva
+- Removed CHANGELOG + COMPATIBILITY from download zip
+- Cleaned up all stale references
+- Added INSTALL-EVA-PROMPT.md master migration prompt
+- All staticFiles synced with source docs"
 
-- Replaced old staticFiles templates with actual v4.3 file contents
-- Updated generateAndDownload() for v4.3 folder structure
-- Install instructions now use claude setup-token OAuth flow
-- Removed old SYSTEM.md, BOOT-SEQUENCE.md, DELEGATION.md templates
-- Added all v4.3 files: AGENTS-REFERENCE.md, shipping/, docs/, etc."
-
-# Push
-echo "Pushing to GitHub..."
-git push origin main:master
+echo "6. Pushing to $BRANCH..."
+git push origin "$BRANCH"
 
 echo ""
-echo "=== Done! Updated files pushed to GitHub ==="
-echo "Check: https://github.com/solfinnai/evaclaw-v2"
-
-# Cleanup
-rm -f push-to-github.sh evaclaw-v4.3.bundle
+echo "=== Done! Vercel auto-deploys in ~60 seconds ==="
+echo "Live site: https://evaclaw-v2.vercel.app"
+echo ""
+rm -rf "$WORK_DIR"
+echo "Cleaned up."
